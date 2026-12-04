@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physik-Rallye – Tag der offenen Tür | Dieter-Forte-Gesamtschule</title>
+<style>
+  :root{
+    --bg1:#0f2027; --bg2:#203a43; --bg3:#2c5364;
+    --card:#ffffff; --ink:#1c2b3a; --muted:#5a6a85;
+    --accent:#4f7cff; --accent2:#7b5cff;
+    --ok:#1db954; --no:#e74c3c; --soft:#f4f7fd;
+    --shadow-lg:0 20px 50px rgba(10,20,40,.35);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Trebuchet MS",sans-serif;
+    background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+    background-attachment:fixed;
+    color:var(--ink); min-height:100vh; line-height:1.6;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:16px;}
+
+  /* Logo oben links */
+  .logo-wrap{padding:14px 0 4px;}
+  .logo-badge{--lp:clamp(12px,4vw,36px); background:#fff; display:block; width:fit-content; max-width:100%; border-radius:18px; padding:16px var(--lp) 10px; box-shadow:0 6px 18px rgba(0,0,0,.28);}
+  .logo-badge svg{width:min(400px, calc(100vw - 40px - 2*var(--lp))); height:auto;}
+
+  /* ---------- Start-Block ---------- */
+  #hero{
+    text-align:center; color:#fff; padding:30px 20px 26px;
+    background:rgba(255,255,255,.07); backdrop-filter:blur(10px);
+    border-radius:24px; margin-top:10px; border:1px solid rgba(255,255,255,.15);
+    box-shadow:var(--shadow-lg);
+  }
+  #hero h1{
+    margin:0 0 10px; font-size:clamp(1.6rem,5.5vw,2.6rem); font-weight:800; letter-spacing:.5px;
+    background:linear-gradient(90deg,#a8c0ff,#e0c3fc,#fdbb2d);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  #hero .date-chip{
+    display:inline-block; background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border-radius:999px; padding:8px 36px; font-weight:700; letter-spacing:1px;
+    box-shadow:0 4px 12px rgba(79,124,255,.45); margin-bottom:8px;
+    font-size:clamp(1.1rem,3vw,1.3rem);
+  }
+  #hero p{margin:4px 0; font-size:clamp(.95rem,3vw,1.1rem); color:#dbe4f3;}
+  .badge{
+    display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:10px 26px; margin:14px 0 6px; font-size:clamp(1rem,3vw,1.15rem); color:#fff;
+  }
+  .hero-welcome{
+    max-width:600px; margin:14px auto 4px; font-size:1.1rem; line-height:1.6; color:#e8eefb; font-weight:500;
+  }
+
+  /* ---------- Fortschrittsanzeige ---------- */
+  .topbar{
+    position:sticky; top:10px; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:rgba(15,32,51,.75); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.18); border-radius:999px;
+    padding:10px 20px; margin-bottom:18px; color:#fff;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);
+  }
+  .topbar .tb-title{font-weight:700; font-size:.95rem; white-space:nowrap;}
+  .tb-track{flex:1; max-width:340px; height:12px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden;}
+  .tb-fill{height:100%; border-radius:999px; background:linear-gradient(90deg,var(--accent),#56ccf2);
+           transition:width .6s cubic-bezier(.22,1,.36,1);}
+  .tb-label{font-size:.85rem; color:#cfe0ff; white-space:nowrap; font-weight:600;}
+
+  .progress{display:flex; gap:10px; justify-content:center; margin:18px 0 20px; flex-wrap:wrap;}
+  .dot{
+    width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.15);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem;
+    border:2px solid rgba(255,255,255,.4); transition:background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .45s cubic-bezier(.22,1,.36,1);
+  }
+  .dot.active{background:#fff; color:var(--bg2); transform:scale(1.1); box-shadow:0 6px 16px rgba(0,0,0,.35);}
+  .dot.done{background:var(--ok); border-color:#9ff0be;}
+
+  .station{
+    background:var(--card); border-radius:22px; padding:26px; margin-bottom:22px;
+    box-shadow:var(--shadow-lg); animation:slideIn .5s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes slideIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+  .station h2{margin:0 0 4px; font-size:clamp(1.5rem,5vw,1.9rem); color:var(--bg2);}
+  .station .sub{margin:0 0 16px; color:var(--muted); font-size:1.05rem;}
+
+  .scene{
+    border-radius:16px; background:linear-gradient(180deg,var(--soft),#e9f0fb);
+    padding:14px; margin-bottom:16px; display:flex; justify-content:center; overflow:hidden;
+    border:1px solid #e2e9f6;
+  }
+  svg{max-width:100%; height:auto; display:block;}
+
+  .ans{
+    border:2px solid #dbe4f2; border-radius:16px; background:#fff; padding:18px 20px;
+    font-size:1.15rem; cursor:pointer; text-align:left; width:100%;
+    font-family:inherit; color:var(--ink); line-height:1.45;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .answers{display:grid; gap:12px;}
+  @media(min-width:600px){.answers{grid-template-columns:1fr 1fr;}}
+  .ans:hover:not(:disabled){
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(15,32,55,.18);
+    border-color:var(--accent); background:#f2f6ff;
+  }
+  .ans:active:not(:disabled){transform:scale(.985); box-shadow:0 2px 4px rgba(15,32,55,.15);}
+  .ans:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .ans:disabled{cursor:default; opacity:.8;}
+  .ans.correct{border-color:var(--ok); background:#e8f9ef; opacity:1;}
+  .ans.wrong{border-color:var(--no); background:#fdeaea; opacity:1; animation:shake .35s ease-in-out;}
+  @keyframes shake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-3px);} 75%{transform:translateX(3px);}}
+
+  .feedback{display:none; margin-top:18px; border-radius:14px; padding:16px 18px; line-height:1.55; font-size:1.1rem;}
+  .feedback.show{display:block; animation:slideIn .35s ease;}
+  .feedback.ok{background:#e8f9ef; border:2px solid var(--ok);}
+  .feedback.hint{background:#eef5ff; border:2px solid var(--accent);}
+  .feedback.try3{background:#fdeaea; border:2px solid var(--no);}
+  .feedback strong{display:block; margin-bottom:4px; font-size:1.15rem;}
+
+  .btn{
+    display:inline-block; border:none; border-radius:999px; padding:14px 32px; font-size:1rem;
+    font-weight:700; cursor:pointer; font-family:inherit; color:#fff; letter-spacing:.3px; font-size:1.15rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 18px rgba(79,124,255,.4);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .btn:hover:not(:disabled){
+    transform:translateY(-1px); box-shadow:0 10px 24px rgba(79,124,255,.5); filter:brightness(1.05);
+  }
+  .btn:active:not(:disabled){transform:translateY(1px) scale(.96); box-shadow:0 2px 6px rgba(79,124,255,.35);}
+  .btn:focus-visible{outline:3px solid #fff; outline-offset:3px;}
+  .btn:disabled{opacity:.4; cursor:default;}
+  .btn.big{font-size:1.4rem; padding:18px 54px;}
+  .next-row{text-align:center; margin-top:22px;}
+
+  .hidden{display:none !important;}
+
+  /* ---------- Animationen: einmalig, ruhig, wiederholbar ---------- */
+  .scene{position:relative;}
+  .replay{position:absolute; right:10px; bottom:10px; border:1px solid #d3def3; background:rgba(255,255,255,.92); color:var(--muted); font:inherit; font-size:.82rem; font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; transition:background .2s, color .2s, border-color .2s;}
+  .replay:hover{background:#fff; color:var(--accent); border-color:var(--accent);}
+  .replay:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+  .step{opacity:0;}
+  .play .step{animation:fadeIn .8s ease-out both; animation-delay:var(--d,0s);}
+
+  /* 1 Magnet: Schnur schwingt einmal aus, Klammer wird angezogen */
+  .swing{transform-origin:260px 10px;}
+  @keyframes settle{0%{transform:rotate(5deg);} 22%{transform:rotate(-3deg);} 44%{transform:rotate(1.6deg);} 66%{transform:rotate(-.7deg);} 100%{transform:rotate(0);}}
+  .play .swing{animation:settle 3s ease-in-out both;}
+  .come-in{opacity:0;}
+  @keyframes attract{0%{transform:translateY(120px); opacity:0; animation-timing-function:cubic-bezier(.5,0,.9,.6);} 12%{opacity:1;} 78%{transform:translateY(0); animation-timing-function:ease-out;} 88%{transform:translateY(-3px);} 100%{transform:none; opacity:1;}}
+  .play .come-in{animation:attract 2.2s both; animation-delay:1.3s;}
+
+  /* 2 Hebel: lange Seite geht nach unten, Stein hebt ab */
+  .lever-lift{transform-origin:260px 168px;}
+  @keyframes press{from{transform:rotate(0);} to{transform:rotate(-9deg);}}
+  .play .lever-lift{animation:press 1.8s cubic-bezier(.45,0,.2,1) .5s both;}
+
+  /* 3 Licht: Sonne zieht einmal über den Himmel, Schatten folgt dem Sonnenstand */
+  .sun{offset-path:path("M104.1 130 A180 180 0 0 1 415.9 130"); offset-rotate:auto;}
+  @keyframes sunTravel{from{offset-distance:0%;} to{offset-distance:100%;}}
+  .play .sun{animation:sunTravel 9s linear both;}
+  .shade{transform-box:fill-box;}
+  .shade.am{transform-origin:0 50%; transform:scaleX(1);}
+  .shade.pm{transform-origin:100% 50%; transform:scaleX(.03);}
+  @keyframes shadeAM{0%{transform:scaleX(1);} 12.5%{transform:scaleX(.577);} 25%{transform:scaleX(.333);} 37.5%{transform:scaleX(.154);} 50%,100%{transform:scaleX(.03);}}
+  @keyframes shadePM{0%,50%{transform:scaleX(.03);} 62.5%{transform:scaleX(.154);} 75%{transform:scaleX(.333);} 87.5%{transform:scaleX(.577);} 100%{transform:scaleX(1);}}
+  .play .shade.am{animation:shadeAM 9s linear both;}
+  .play .shade.pm{animation:shadePM 9s linear both;}
+
+  /* 5 Boot: setzt einmal sanft ins Wasser, Auftriebspfeile blenden nacheinander ein */
+  .bob{transform:translateY(-14px);}
+  @keyframes settleBoat{0%{transform:translateY(-30px);} 40%{transform:translateY(-9px);} 70%{transform:translateY(-16px);} 100%{transform:translateY(-14px);}}
+  .play .bob{animation:settleBoat 2.4s ease-in-out both;}
+
+  /* 6 Stromkreis: Elektronen laufen zur Lücke und stauen sich dort */
+  .electron{offset-path:path("M150 150 L150 60 L245 60"); opacity:0;}
+  @keyframes electronGo{0%{offset-distance:0%; opacity:0;} 10%{opacity:1;} 100%{offset-distance:var(--end); opacity:1;}}
+  .play .electron{animation:electronGo 2.4s cubic-bezier(.25,.6,.35,1) both; animation-delay:var(--d,0s);}
+
+  /* Abschluss: Konfetti einmal, Pokal blendet ein */
+  .confetti{transform-box:fill-box; transform-origin:center; opacity:0;}
+  @keyframes burst{0%{transform:scale(0) rotate(0); opacity:1;} 100%{transform:scale(1.4) rotate(200deg); opacity:0;}}
+  .play .confetti{animation:burst 1.6s ease-out both; animation-delay:var(--d,0s);}
+  .confetti.d2{--d:.12s;} .confetti.d3{--d:.24s;} .confetti.d4{--d:.36s;} .confetti.d5{--d:.48s;}
+  .trophy{transform-box:fill-box; transform-origin:center; opacity:0;}
+  @keyframes trophyIn{from{opacity:0; transform:scale(.7);} to{opacity:1; transform:none;}}
+  .play .trophy{animation:trophyIn .9s cubic-bezier(.22,1,.36,1) .25s both;}
+
+  /* ---------- Feinschliff ---------- */
+  body{background:radial-gradient(1100px 560px at 12% -8%,rgba(123,92,255,.20),transparent 60%),radial-gradient(900px 520px at 100% 0,rgba(86,204,242,.14),transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3)); background-attachment:fixed;}
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+  #hero{animation:rise .9s cubic-bezier(.22,1,.36,1) both;}
+  .logo-badge{box-shadow:0 8px 22px rgba(0,0,0,.25);}
+  .station{padding:clamp(18px,4vw,30px); box-shadow:0 24px 60px rgba(8,18,36,.38), inset 0 2px 0 rgba(255,255,255,.6);}
+  .station h2{display:flex; align-items:center; gap:12px; letter-spacing:.2px;}
+  .ic{display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#eef3ff,#e4eaff); box-shadow:inset 0 0 0 1px #d6e0fa; font-size:1.45rem;}
+  .scene{box-shadow:inset 0 2px 8px rgba(30,60,120,.07);}
+  .answers{counter-reset:ans;}
+  .ans{display:flex; gap:12px; align-items:flex-start; counter-increment:ans; box-shadow:0 1px 2px rgba(15,32,55,.06);}
+  .ans::before{content:counter(ans,upper-alpha); flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:.85rem; font-weight:700; background:#eef3ff; color:var(--accent); transition:background .25s, color .25s;}
+  .ans:hover:not(:disabled)::before{background:var(--accent); color:#fff;}
+  .ans.correct::before{content:"✓"; background:var(--ok); color:#fff;}
+  .ans.wrong::before{content:"✕"; background:var(--no); color:#fff;}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGO oben links -->
+  <div class="logo-wrap">
+    <div class="logo-badge" aria-label="Logo Dieter-Forte-Gesamtschule">
+      <svg viewBox="0 0 440 86" width="400" style="overflow:visible">
+        <text x="220" y="36" text-anchor="middle" font-size="29" font-family="Segoe UI, Arial, sans-serif">
+          <tspan font-weight="700" fill="#263238">Dieter Forte </tspan><tspan fill="#90a4ae">|</tspan><tspan font-weight="600" fill="#b0bec5"> Gesamtschule</tspan>
+        </text>
+        <rect x="172" y="52" width="19" height="19" rx="3" fill="#7CB342"/>
+        <rect x="199" y="52" width="19" height="19" rx="3" fill="#E53935"/>
+        <rect x="226" y="52" width="19" height="19" rx="3" fill="#1E88E5"/>
+        <rect x="253" y="52" width="19" height="19" rx="3" fill="#FB8C00"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- START-BLOCK -->
+  <header id="hero">
+    <h1>🔬 Physik-Rallye!</h1>
+    <span class="date-chip">📅 05.12.2026</span>
+    <p class="hero-welcome" style="font-size:1.15rem; font-weight:500;">6 Stationen zum Entdecken und Rätseln!</p>
+    <p class="hero-stations" style="font-size:1.6rem; letter-spacing:4px; margin:8px 0;">🧲 ⚖️ 🔦 🥤 ⛵ 💡</p>
+    <span class="badge">Keine Noten – nur Spaß! 🚀</span>
+    <div class="next-row"><button class="btn big" id="startBtn">Los geht's! 🚀</button></div>
+  </header>
+
+  
+  <div id="topbar"></div>
+  <main id="main"></main>
+
+</div>
+
+<script>
+/* ================= DATEN ================= */
+const stations = [
+{
+  id:"magnet", icon:"🧲", title:"Magnetismus",
+  sub:"Guck dir den Magneten an!",
+  scene:`
+  <svg viewBox="0 0 520 260" width="520" aria-label="Magnet an einer Schnur zieht Büroklammern an">
+    <g class="swing">
+      <line x1="260" y1="6" x2="260" y2="46" stroke="#aab7c4" stroke-width="3"/>
+      <!-- Hufeisenmagnet: S = gruen, N = rot -->
+      <rect x="200" y="46" width="120" height="46" rx="10" fill="#c0392b"/>
+      <rect x="200" y="46" width="120" height="14" rx="7" fill="#f5b7b1" opacity=".8"/>
+      <rect x="200" y="80" width="34" height="86" rx="9" fill="#27ae60"/>
+      <rect x="286" y="80" width="34" height="86" rx="9" fill="#e74c3c"/>
+      <rect x="200" y="156" width="34" height="16" rx="5" fill="#dfe6ee"/>
+      <rect x="286" y="156" width="34" height="16" rx="5" fill="#dfe6ee"/>
+      <text x="217" y="150" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">S</text>
+      <text x="303" y="150" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">N</text>
+      <!-- Klammern kleben an den Polen -->
+      <g><rect x="208" y="176" width="14" height="24" rx="7" fill="none" stroke="#8395a7" stroke-width="4"/></g>
+      <g><rect x="196" y="180" width="14" height="24" rx="7" fill="none" stroke="#95a5a6" stroke-width="4" transform="rotate(-14 203 192)"/></g>
+      <g><rect x="296" y="176" width="14" height="24" rx="7" fill="none" stroke="#8395a7" stroke-width="4"/></g>
+      <g><rect x="312" y="180" width="14" height="24" rx="7" fill="none" stroke="#95a5a6" stroke-width="4" transform="rotate(12 319 192)"/></g>
+      <!-- eine Klammer fliegt heran -->
+      <g class="come-in"><rect x="297" y="198" width="15" height="26" rx="7" fill="none" stroke="#7f8c8d" stroke-width="4"/></g>
+    </g>
+  </svg>`,
+  question:"Was macht der Magnet mit den Büroklammern?",
+  answers:[
+    "Er stößt sie weg. ❌",
+    "Er zieht sie an! 🧲",
+    "Gar nichts."
+  ],
+  correct:1,
+  explain:"🎉 Richtig! Magnete ziehen Klammern aus Stahl an – zack, kleben sie fest!",
+  hint:"💡 Guck: Die Klammer fliegt nach oben – zum Magneten hin!",
+  hint2:"💡💡 Die Klammern kleben am Magneten fest. Was macht ein Magnet mit Stahl?"
+},
+{
+  id:"hebel", icon:"⚖️", title:"Der Hebel",
+  sub:"Guck dir die Wippe an!",
+  scene:`
+  <svg viewBox="0 0 520 260" width="520" aria-label="Hebel: Kind hebt Stein mit langer Seite">
+    <polygon points="260,168 232,226 288,226" fill="#7f8c8d"/>
+    <g class="lever-lift">
+      <rect x="50" y="158" width="420" height="12" rx="6" fill="#a0522d"/>
+      <!-- Kind als einfache Figur sitzt links auf der Wippe -->
+      <g transform="translate(86, 96)">
+        <circle cx="0" cy="0" r="14" fill="#f5cba7"/>
+        <rect x="-10" y="14" width="20" height="34" rx="6" fill="#5dade2"/>
+        <rect x="-12" y="48" width="8" height="18" rx="3" fill="#2c3e50"/>
+        <rect x="4" y="48" width="8" height="18" rx="3" fill="#2c3e50"/>
+      </g>
+      <!-- Stein sitzt rechts auf der Wippe, etwas nach links gerueckt -->
+      <g transform="translate(360, 120)">
+        <rect x="0" y="0" width="44" height="38" rx="8" fill="#7f8c8d"/>
+        <rect x="4" y="-8" width="36" height="10" rx="4" fill="#95a5a6"/>
+      </g>
+      <line x1="260" y1="132" x2="260" y2="158" stroke="#b9770e" stroke-width="3" stroke-dasharray="5 4"/>
+    </g>
+  </svg>`,
+  question:"Wo muss das Kind sitzen, damit der Stein hochgeht?",
+  answers:[
+    "Ganz außen hinten! 💪",
+    "Genau in der Mitte.",
+    "Ganz nah am Stein."
+  ],
+  correct:0,
+  explain:"🎉 Richtig! Weit hinten drücken = leicht anheben! So hebt eine Wippe schwere Steine.",
+  hint:"💡 Guck: Das Kind sitzt weit weg vom Stein – und der Stein steigt hoch!",
+  hint2:"💡💡 Der Stein geht hoch, wenn das Kind ganz weit außen sitzt. Wo sitzt es?"
+},
+{
+  id:"licht", icon:"🔦", title:"Licht und Schatten",
+  sub:"Guck dir den Schatten an!",
+  scene:`
+  <svg viewBox="0 0 520 260" width="520" aria-label="Sonne wandert ueber den Himmel und der Schatten aendert sich">
+    <!-- Himmel -->
+    <rect x="0" y="0" width="520" height="260" fill="#e8f4fc" opacity=".4" rx="14"/>
+    <!-- Boden -->
+    <line x1="10" y1="220" x2="510" y2="220" stroke="#8d6e63" stroke-width="8" stroke-linecap="round"/>
+    <!-- Baum -->
+    <rect x="250" y="140" width="20" height="80" rx="4" fill="#6e5849"/>
+    <circle cx="260" cy="120" r="36" fill="#58d68d"/>
+    <!-- Schatten: morgens lang nach rechts, mittags kurz, abends lang nach links -->
+    <ellipse cx="260" cy="214.5" rx="26" ry="4.5" fill="#2c3e50" opacity=".22"/>
+    <ellipse cx="378" cy="214.5" rx="118" ry="5" fill="#2c3e50" opacity=".26" class="shade am"/>
+    <ellipse cx="142" cy="214.5" rx="118" ry="5" fill="#2c3e50" opacity=".26" class="shade pm"/>
+    <!-- Sonne auf Bogenbahn, Strahlen zeigen zum Baum -->
+    <g class="sun">
+      <g stroke="#f4b400" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round" opacity=".55">
+        <line x1="-14" y1="40" x2="-14" y2="118"/><line x1="0" y1="40" x2="0" y2="118"/><line x1="14" y1="40" x2="14" y2="118"/>
+      </g>
+      <circle r="20" fill="#f7d154"/>
+      <g stroke="#f7d154" stroke-width="4" stroke-linecap="round"><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(0)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(45)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(90)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(135)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(180)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(225)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(270)"/><line x1="0" y1="-35" x2="0" y2="-28" transform="rotate(315)"/></g>
+    </g>
+  </svg>`,
+  question:"Wann ist der Schatten am längsten?",
+  answers:[
+    "Mittags ☀️",
+    "Morgens und abends 🌅",
+    "Immer gleich lang."
+  ],
+  correct:1,
+  explain:"🎉 Richtig! Morgens und abends steht die Sonne tief – dann wird der Schatten lang!",
+  hint:"💡 Guck: Wenn die Sonne tief steht, streckt sich der Schatten weit raus!",
+  hint2:"💡💡 Ganz langer Schatten = Sonne tief am Himmel. Wann ist das?"
+},
+{
+  id:"brechung", icon:"🥤", title:"Lichtbrechung",
+  sub:"Guck dir den Strohhalm im Glas an!",
+  scene:`
+  <svg viewBox="0 0 520 260" width="520" aria-label="Strohhalm im Wasserglas sieht gebogen aus">
+    <defs>
+      <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto-start-reverse">
+        <path d="M0,0 L12,6 L0,12 z" fill="#f4b400"/>
+      </marker>
+    </defs>
+    <!-- Glas -->
+    <path d="M150 55 L292 55 L275 240 L167 240 Z" fill="#f7fcff" stroke="#a9c8e0" stroke-width="5"/>
+    <!-- Wasser -->
+    <path d="M156 126 L286 126 L274 232 L168 232 Z" fill="#7fb8e0" opacity=".55"/>
+    <line x1="150" y1="126" x2="292" y2="126" stroke="#2e86c1" stroke-width="4" opacity=".8"/>
+    <!-- wirkliche Lage (schwach gestrichelt) -->
+    <line x1="190" y1="26" x2="250" y2="232" stroke="#e74c3c" stroke-width="3" stroke-dasharray="3 10" opacity=".22" stroke-linecap="round"/>
+    <!-- sichtbarer Strohhalm: dünner, Knick deutlich -->
+    <g>
+      <line x1="190" y1="26" x2="219" y2="124" stroke="#e74c3c" stroke-width="9" stroke-linecap="round"/>
+      <line x1="231" y1="130" x2="264" y2="224" stroke="#e74c3c" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <!-- gebrochener Lichtstrahl -->
+    <line x1="420" y1="40" x2="229" y2="122" stroke="#f4b400" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" marker-end="url(#ah)" class="step" style="--d:.3s"/>
+    <line x1="228" y1="130" x2="205" y2="200" stroke="#f4b400" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" marker-end="url(#ah)" class="step" style="--d:1.2s"/>
+    <circle cx="227" cy="126" r="6" fill="#f4b400" class="step" style="--d:.9s; filter:drop-shadow(0 0 6px #f4b400)"/>
+  </svg>`,
+  question:"Der Strohhalm im Wasserglas sieht gebogen aus. Warum?",
+  answers:[
+    "Das Licht wird gebrochen – dein Auge guckt falsch! 👀",
+    "Der Strohhalm ist wirklich kaputt.",
+    "Das Wasser knickt ihn weich."
+  ],
+  correct:0,
+  explain:"🎉 Richtig! Das Licht macht im Wasser einen Knick. Dein Auge denkt: „Der Strohhalm ist gebogen!“ – ist er aber nicht!",
+  hint:"💡 Guck: Der gelbe Lichtstrahl macht an der Wasserlinie einen Knick!",
+  hint2:"💡💡 Der Strohhalm ist eigentlich gerade. Nur das Licht macht einen Knick – wer wird getäuscht?"
+},
+{
+  id:"wasser", icon:"⛵", title:"Schwimmen und Sinken",
+  sub:"Guck dir das Boot im Wasser an!",
+  scene:`
+  <svg viewBox="0 0 520 260" width="520" aria-label="Boot mit Auftrieb im Wasser">
+    <rect x="24" y="132" width="472" height="108" rx="14" fill="#aed6f1" opacity=".85"/>
+    <path d="M24 144 q18 -11 36 0 q18 -11 36 0 q18 -11 36 0 q18 -11 36 0 q18 -11 36 0 q18 -11 36 0" fill="none" stroke="#5dade2" stroke-width="4"/>
+    <g class="bob">
+      <path d="M150 158 h250 l-20 32 h-210 z" fill="#2e86c1" opacity=".3" stroke="#2e86c1" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M168 126 h214 l-16 32 h-182 z" fill="#e67e22" stroke="#b9770e" stroke-width="2"/>
+      <rect x="262" y="92" width="14" height="36" fill="#873600"/>
+      <path d="M276 96 h50 l-8 28 h-42 z" fill="#f5b041"/>
+    </g>
+    <!-- Auftriebs-Pfeile -->
+    <g fill="#1b6ca8">
+      <g class="step" style="--d:0.80s"><rect x="186" y="192" width="5" height="26" rx="2"/><path d="M180 190 l8.5 -12 8.5 12 z"/></g>
+      <g class="step" style="--d:0.95s"><rect x="236" y="196" width="5" height="26" rx="2"/><path d="M230 194 l8.5 -12 8.5 12 z"/></g>
+      <g class="step" style="--d:1.10s"><rect x="286" y="196" width="5" height="26" rx="2"/><path d="M280 194 l8.5 -12 8.5 12 z"/></g>
+      <g class="step" style="--d:1.25s"><rect x="336" y="192" width="5" height="26" rx="2"/><path d="M330 190 l8.5 -12 8.5 12 z"/></g>
+      <g class="step" style="--d:1.40s"><rect x="386" y="188" width="5" height="26" rx="2"/><path d="M380 186 l8.5 -12 8.5 12 z"/></g>
+    </g>
+  </svg>`,
+  question:"Das Boot ist aus schwerem Stahl – warum schwimmt es?",
+  answers:[
+    "Weil es hohl ist – das Wasser schiebt es nach oben! ⬆️",
+    "Weil Stahl leicht ist.",
+    "Weil es sich bewegt."
+  ],
+  correct:0,
+  explain:"🎉 Richtig! Das Boot ist innen hohl und drückt Wasser weg. Das Wasser drückt zurück – hoch schwimmt das Boot!",
+  hint:"💡 Guck: Die blauen Pfeile drücken das Boot nach oben!",
+  hint2:"💡💡 Das Boot ist hohl wie ein Schwimmreif. Was drückt es nach oben?"
+},
+{
+  id:"strom", icon:"💡", title:"Der Stromkreis",
+  sub:"Guck dir den Stromkreis an!",
+  scene:`
+  <svg viewBox="0 0 520 260" width="520" aria-label="Unterbrochener Stromkreis">
+    <path d="M150 210 L150 60 L240 60" fill="none" stroke="#e67e22" stroke-width="6" stroke-linecap="round"/>
+    <path d="M300 60 L370 60 L370 210 L150 210" fill="none" stroke="#e67e22" stroke-width="6" stroke-linecap="round"/>
+    <g>
+      <circle cx="270" cy="60" r="24" fill="none" stroke="#e74c3c" stroke-width="4" stroke-dasharray="7 6"/>
+      <line x1="258" y1="48" x2="282" y2="72" stroke="#e74c3c" stroke-width="5" stroke-linecap="round"/>
+      <line x1="282" y1="48" x2="258" y2="72" stroke="#e74c3c" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <circle r="7" fill="#4f7cff" class="electron" style="--end:100%; --d:.2s"/>
+    <circle r="7" fill="#7b5cff" class="electron" style="--end:94.1%; --d:.7s"/>
+    <circle r="7" fill="#4f7cff" class="electron" style="--end:88.1%; --d:1.2s"/>
+    <rect x="120" y="140" width="26" height="70" rx="6" fill="#2e86c1"/>
+    <rect x="146" y="150" width="8" height="50" rx="3" fill="#5499c7"/>
+    <text x="133" y="130" font-size="15" text-anchor="middle" fill="#1a5276" font-weight="bold">+</text>
+    <circle cx="370" cy="135" r="32" fill="#d5dbdb" stroke="#909497" stroke-width="4"/>
+    <path d="M370 118 l-10 20 h8 l-7 16 18 -22 h-10 l8 -14 z" fill="#909497"/>
+  </svg>`,
+  question:"Die Lampe leuchtet nicht. Was ist kaputt?",
+  answers:[
+    "Die Batterie ist zu stark.",
+    "Der Draht hat eine Lücke – der Strom kommt nicht durch!",
+    "Die Lampe frisst den Strom auf."
+  ],
+  correct:1,
+  explain:"🎉 Richtig! Strom braucht einen durchgehenden Kreis. Ist eine Lücke drin – Stopp! Die Lampe bleibt dunkel.",
+  hint:"💡 Guck: Die blauen Punkte stauen sich an der roten Stelle – sie kommen nicht weiter!",
+  hint2:"💡💡 Der Strom ist wie eine Autobahn. Was passiert bei einer Sperrung mitten drin?"
+}
+];
+
+const TOTAL = stations.length;
+
+/* ================= LOGIK ================= */
+let current = -1;
+let lastPct = 0;
+const done = new Set();
+
+function renderProgress(){
+  const p = document.getElementById("progress");
+  if(!p) return;
+  p.innerHTML = stations.map((s,i)=>
+    `<div class="dot ${i===current?'active':''} ${done.has(i)?'done':''}">${done.has(i)?'✓':i+1}</div>`
+  ).join("");
+}
+
+function renderTopbar(){
+  const tb = document.getElementById("topbar");
+  if(current < 0){ tb.innerHTML=""; return; }
+  const pct = Math.round(((current+1)/TOTAL)*100);
+  tb.innerHTML = `
+    <span class="tb-title">🔬 Physik-Rallye</span>
+    <div class="tb-track"><div class="tb-fill" style="width:${lastPct}%"></div></div>
+    <span class="tb-label">Station ${current+1} von ${TOTAL}</span>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const f=tb.querySelector(".tb-fill"); if(f) f.style.width=pct+"%"; }));
+  lastPct = pct;
+}
+
+function showStart(){
+  current = -1; lastPct = 0;
+  document.getElementById("hero").classList.remove("hidden");
+  document.getElementById("main").innerHTML = "";
+  document.getElementById("topbar").innerHTML = "";
+  renderProgress();
+  window.scrollTo({top:0, behavior:"smooth"});
+  document.getElementById("startBtn").addEventListener("click",()=>renderStation(0));
+}
+
+function renderStation(i){
+  current = i;
+  document.getElementById("hero").classList.add("hidden");
+  renderProgress();
+  renderTopbar();
+  const s = stations[i];
+  const main = document.getElementById("main");
+  main.innerHTML = `
+    <section class="station">
+      <h2><span class="ic">${s.icon}</span><span>${s.title}</span></h2>
+      <p class="sub">${s.sub}</p>
+      <div class="scene" id="scene">${s.scene}<button class="replay" id="replay" type="button">↻ Nochmal</button></div>
+      <p style="font-size:1.3rem; margin:0 0 14px;"><strong>${s.question}</strong></p>
+      <div class="answers">
+        ${s.answers.map((a,j)=>`<button class="ans" data-j="${j}">${a}</button>`).join("")}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="next-row"><button class="btn" id="nextBtn" disabled>${i===TOTAL-1?"Fertig! 🏁":"Weiter ➡️"}</button></div>
+    </section>`;
+  main.scrollIntoView({behavior:"smooth", block:"start"});
+
+  const scene = document.getElementById("scene");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>scene.classList.add("play")));
+  document.getElementById("replay").addEventListener("click",()=>{
+    scene.classList.remove("play"); void scene.offsetWidth; scene.classList.add("play");
+  });
+
+  const fb = document.getElementById("fb");
+  const nextBtn = document.getElementById("nextBtn");
+  const buttons = main.querySelectorAll(".ans");
+  let fails = 0;
+
+  buttons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const j = +btn.dataset.j;
+      if(j===s.correct){
+        buttons.forEach(b=>b.disabled=true);
+        btn.classList.add("correct");
+        const praise = fails===0 ? "Super gemacht! 🌟" : (fails===1 ? "Gut gemacht! 💪" : "Geschafft – toll, dass du drangeblieben bist! 🚀");
+        fb.className = "feedback show ok";
+        fb.innerHTML = `<strong>${praise}</strong>${s.explain}`;
+        done.add(i);
+        renderProgress();
+        nextBtn.disabled = false;
+        nextBtn.focus();
+      } else {
+        fails++;
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        if(fails===1){
+          fb.className = "feedback show hint";
+          fb.innerHTML = `<strong>Fast! Guck nochmal genau hin.</strong>${s.hint}`;
+        } else if(fails===2){
+          fb.className = "feedback show hint";
+          fb.innerHTML = `<strong>Du schaffst das!</strong>${s.hint2}`;
+        } else {
+          fb.className = "feedback show try3";
+          fb.innerHTML = `<strong>Wow, du gibst nicht auf! 💪</strong>Schau die Animation nochmal an – dann klappt's!`;
+        }
+      }
+    });
+  });
+
+  nextBtn.addEventListener("click",()=>{
+    if(i+1 < TOTAL){ renderStation(i+1); }
+    else { renderFinal(); }
+  });
+}
+
+function renderFinal(){
+  current = -1;
+  renderProgress();
+  document.getElementById("topbar").innerHTML = "";
+  const main = document.getElementById("main");
+  main.innerHTML = `
+    <section class="station" style="text-align:center;">
+      <div class="scene play" style="background:#eafaf1; flex-direction:column; align-items:center; gap:4px;">
+        <svg viewBox="0 0 520 200" width="420" aria-label="Feuerwerk">
+          <g class="confetti"><circle cx="130" cy="90" r="8" fill="#e74c3c"/></g>
+          <g class="confetti d2"><rect x="230" y="60" width="14" height="14" fill="#2f80ed" transform="rotate(20)"/></g>
+          <g class="confetti d3"><circle cx="330" cy="100" r="7" fill="#f39c12"/></g>
+          <g class="confetti d4"><rect x="160" y="130" width="12" height="12" fill="#27ae60" transform="rotate(45)"/></g>
+          <g class="confetti d5"><circle cx="280" cy="140" r="6" fill="#8e44ad"/></g>
+          <text x="210" y="110" font-size="70" class="trophy">🏆</text>
+        </svg>
+        <h2 style="font-size:1.9rem; margin:4px 0 0; color:#0f5132; text-align:center;">🎉 Hurra! Du hast es geschafft!</h2>
+      </div>
+      <p style="font-size:2.5rem; line-height:1.7; max-width:560px; margin:10px auto;">
+        🧲 ⚖️ 🔦 🥤 ⛵ 💡<br><br>
+        <strong>6 Stationen gemeistert!</strong><br>
+        Du bist ein echter Physik-Entdecker! 🚀
+      </p>
+      <div class="next-row"><button class="btn" id="restartBtn">Nochmal spielen 🔁</button></div>
+    </section>`;
+  main.scrollIntoView({behavior:"smooth"});
+  document.getElementById("restartBtn").addEventListener("click",()=>{ done.clear(); showStart(); });
+}
+
+showStart();
+</script>
+</body>
+</html>
